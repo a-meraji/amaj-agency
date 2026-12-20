@@ -23,3 +23,21 @@ if (process.env.AMAJ_SETUP_GROWTH === "1") {
     await client.end();
   }
 }
+
+if (process.env.VERCEL_ENV === "production") {
+  const url = process.env.POSTGRES_URL_NON_POOLING || process.env.POSTGRES_URL;
+  if (!url) throw new Error("Missing production database connection.");
+  const db = new pg.Client({ ...growthConnection(url), connectionTimeoutMillis: 10000 });
+  try {
+    await db.connect();
+    await db.query("begin");
+    await db.query("set local lock_timeout = '5s'");
+    await db.query(await readFile(new URL("../supabase/migrations/20261220000200_education_guides.sql", import.meta.url), "utf8"));
+    await db.query("commit");
+    console.log("Education guides migration complete.");
+  } catch (error) {
+    throw new Error("Education migration failed: " + error.code);
+  } finally {
+    await db.end();
+  }
+}
