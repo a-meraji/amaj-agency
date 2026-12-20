@@ -97,7 +97,7 @@ export async function Hero() {
           <ButtonLink href="/project?from=hero" variant="primary" arrow>
             {t("primaryCta")}
           </ButtonLink>
-          <ButtonLink href="/work/mimmo-academy" variant="secondary">
+          <ButtonLink href="#work" variant="secondary">
             {t("secondaryCta")}
           </ButtonLink>
         </div>
