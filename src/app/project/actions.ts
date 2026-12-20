@@ -12,7 +12,7 @@ export async function submitInquiry(_previous: Result, form: FormData): Promise<
   const input = inquiryInput.safeParse(candidate);
   if (!input.success) return { status: "error", message: "Check your name, email and project description, then try again." };
   const secret = process.env.AMAJ_GROWTH_SECRET;
-  if (!secret) return { status: "error", message: "The form is temporarily unavailable. Please email info@amaj.agency instead." };
+  if (!secret) return { status: "error", message: "The form is temporarily unavailable. Please email contact@amaj.agency instead." };
   const data = input.data;
   let client;
   try {
@@ -29,7 +29,7 @@ export async function submitInquiry(_previous: Result, form: FormData): Promise<
     );
     if (limit.hits > 10) {
       await client.query("commit");
-      return { status: "error", message: "Too many requests. Try later or email info@amaj.agency." };
+      return { status: "error", message: "Too many requests. Try later or email contact@amaj.agency." };
     }
     await client.query("delete from amaj_growth.rate_limits where bucket < now() - interval '24 hours'");
     const duplicate = await client.query(
@@ -43,7 +43,7 @@ export async function submitInquiry(_previous: Result, form: FormData): Promise<
       );
       if ((recent.rowCount ?? 0) >= 3) {
         await client.query("commit");
-        return { status: "error", message: "Too many requests. Try later or email info@amaj.agency." };
+        return { status: "error", message: "Too many requests. Try later or email contact@amaj.agency." };
       }
       const saved = await client.query(
         `insert into amaj_growth.inquiries (id,name,email,organization,brief,source,campaign,entry)
@@ -60,7 +60,7 @@ export async function submitInquiry(_previous: Result, form: FormData): Promise<
   } catch {
     if (client) await client.query("rollback").catch(() => undefined);
     console.error("Amaj inquiry storage unavailable");
-    return { status: "error", message: "The request was not confirmed. Try again or email info@amaj.agency." };
+    return { status: "error", message: "The request was not confirmed. Try again or email contact@amaj.agency." };
   } finally {
     client?.release();
   }

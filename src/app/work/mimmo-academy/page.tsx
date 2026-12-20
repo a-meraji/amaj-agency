@@ -26,6 +26,12 @@ const modules = [
   ["Learner profile", "The profile shows learners their strengths and weaknesses so they can decide what to review next."],
 ];
 
+const feedbackSteps = [
+  ["See what went wrong", "The exam report puts the Italian question, the correct answer, and its Persian explanation together."],
+  ["Return to the topic", "From the course’s mistakes view, learners can go straight back to practice in the relevant lesson rather than searching the whole syllabus."],
+  ["Choose the next quiz", "Learners can select a lesson and build a quiz around previous mistakes or questions they marked as uncertain."],
+];
+
 export default function MimmoPage() {
   return <>
     <Navbar />
@@ -45,6 +51,20 @@ export default function MimmoPage() {
             <dd className="mt-3 text-base leading-7 text-[#cbd5ef]">{description}</dd>
           </div>)}
         </dl>
+      </section>
+      <section className="mt-14 rounded-xl border border-[#35436b] px-5 py-7 sm:px-8 sm:py-10" aria-labelledby="review-heading">
+        <p className="text-sm font-bold tracking-widest text-[#a9b9ff] uppercase">Inside the driving theory course</p>
+        <h2 id="review-heading" className="mt-3 text-3xl font-bold">What happens after the test?</h2>
+        <p className="mt-3 max-w-[65ch] text-base leading-7 text-[#cbd5ef]">A score can tell a learner they missed a question about a road sign. It can’t show what they confused it with or where to practise again. Mimmo gives that question a way back into the course.</p>
+        <ol className="mt-7 grid gap-5 md:grid-cols-3">
+          {feedbackSteps.map(([label, description], index) => (
+            <li key={label} className="border-s-2 border-[#536795] ps-4">
+              <span aria-hidden="true" className="mb-2 block text-sm font-semibold text-[#a9b9ff]">0{index + 1}</span>
+              <h3 className="text-lg font-bold">{label}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#cbd5ef]">{description}</p>
+            </li>
+          ))}
+        </ol>
       </section>
       <section className="mt-14 border-t border-[#35436b] pt-9">
         <h2 className="mb-5 text-3xl font-bold">Building a learning product of your own?</h2>

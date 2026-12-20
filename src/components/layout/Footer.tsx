@@ -7,8 +7,8 @@ const FOOTER_LINKS = [
   { key: "services", href: "#services" },
   { key: "work", href: "#work" },
   { key: "team", href: "#team" },
-  { key: "blog", href: "#blog" },
-  { key: "contact", href: "#contact" },
+  { key: "blog", href: "/blogs" },
+  { key: "contact", href: "/project?from=contact" },
 ] as const;
 
 const buildYear = new Date().getUTCFullYear();
@@ -45,7 +45,7 @@ export async function Footer({ tagline }: { tagline?: string }) {
             {FOOTER_LINKS.map(({ key, href }) => (
               <li key={key}>
                 <a
-                  href={`/${href}`}
+                  href={href.startsWith("#") ? `/${href}` : href}
                   className="transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-periwinkle"
                 >
                   {key === "contact" ? navT("cta") : t(`links.${key}`)}

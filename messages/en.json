@@ -22,13 +22,13 @@
     "subtitle": "We build software for education businesses that have outgrown generic course tools. Bring lessons, practice, exams and learner progress together.",
     "primaryCta": "Discuss your platform",
     "secondaryCta": "See Mimmo Academy",
-    "trustedBy": "Trusted by leading teams",
+    "trustedBy": "Teams we’ve worked with",
     "clientsLabel": "Client logos"
   },
   "Services": {
     "eyebrow": "What we do",
-    "titleLight": "What we build for",
-    "titleBold": "Education",
+    "titleLight": "What We Build",
+    "titleBold": "for Educators",
     "subtitle": "One platform for teaching, practice, testing and progress.",
     "items": {
       "ai": {
@@ -51,8 +51,8 @@
   },
   "Work": {
     "eyebrow": "Our work",
-    "titleLight": "Products That",
-    "titleBold": "Deliver",
+    "titleLight": "Selected",
+    "titleBold": "Projects",
     "subtitle": "Explore products Amaj has designed and built.",
     "previous": "Previous project",
     "next": "Next project",
@@ -78,7 +78,7 @@
   "Blog": {
     "eyebrow": "Amaj blog",
     "titleLight": "Latest",
-    "titleBold": "Blogs",
+    "titleBold": "Articles",
     "subtitle": "Articles, ideas, and practical lessons on product, engineering, design, and growth from the Amaj team.",
     "viewAll": "View All",
     "minRead": "{minutes} min read"

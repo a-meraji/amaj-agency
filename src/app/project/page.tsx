@@ -18,7 +18,7 @@ export default function ProjectPage() {
         <p className="text-sm font-bold tracking-widest text-[#a9b9ff] uppercase">New projects</p>
         <h1 className="mt-4 text-4xl leading-tight font-bold sm:text-5xl">Tell us about your learning platform</h1>
         <p className="mt-5 max-w-[40ch] text-base leading-7 text-[#cbd5ef]">Planning a new platform or replacing a set of tools you’ve outgrown? Start with the problem you want to solve. You don’t need a full spec.</p>
-        <p className="mt-5 text-sm text-[#cbd5ef]">Prefer email? <a href="mailto:info@amaj.agency" className="font-semibold text-[#c3ccff] underline underline-offset-4">info@amaj.agency</a></p>
+        <p className="mt-5 text-sm text-[#cbd5ef]">Prefer email? <a href="mailto:contact@amaj.agency" className="font-semibold text-[#c3ccff] underline underline-offset-4">contact@amaj.agency</a></p>
       </div>
       <InquiryForm />
     </main>

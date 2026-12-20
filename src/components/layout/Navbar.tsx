@@ -4,14 +4,13 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { LogoMark, LogoOutline } from "@/components/icons/brand";
-import { ChevronDown } from "@/components/icons/ui";
 import { ButtonLink } from "@/components/ui/Button";
 
 const LINKS = [
-  { key: "services", href: "#services", chevron: true },
+  { key: "services", href: "#services" },
   { key: "work", href: "#work" },
   { key: "about", href: "#team" },
-  { key: "blogs", href: "#blog" },
+  { key: "blogs", href: "/blogs" },
 ] as const;
 
 /*
@@ -38,7 +37,7 @@ export function Navbar({ onHome = false }: { onHome?: boolean }) {
     };
   }, [open]);
 
-  const localHref = (hash: string) => onHome ? hash : `/${hash}`;
+  const localHref = (href: string) => href.startsWith("#") && !onHome ? `/${href}` : href;
 
   // Smooth navigation handler that closes the drawer gracefully before scrolling to target
   const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -98,9 +97,6 @@ export function Navbar({ onHome = false }: { onHome?: boolean }) {
                   {t(link.key)}
                   <span className="absolute inset-x-0 -bottom-1 h-px origin-left scale-x-0 bg-periwinkle transition-transform duration-300 group-hover:scale-x-100" />
                 </span>
-                {"chevron" in link && (
-                  <ChevronDown className="size-[14px] text-[#f5f4fd] transition-transform duration-300 group-hover:translate-y-0.5" />
-                )}
               </a>
             </li>
           ))}
