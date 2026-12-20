@@ -4,8 +4,8 @@ import { adminPanel, DashboardIcon, dashboardLinks, pageTitle } from "./dashboar
 export default function Dashboard() {
   return (
     <>
-      <h1 className={pageTitle}>Manage site content</h1>
-      <p className="mt-2 text-body text-fg-muted-blue">Choose a section to update the Amaj website.</p>
+      <h1 className={pageTitle}>Education platform projects</h1>
+      <p className="mt-2 text-body text-fg-muted-blue">Review new inquiries, publish guides for schools and maintain the work behind them.</p>
       <div className="mt-7 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
         {dashboardLinks.slice(1).map(({ href, icon, label, description }) => (
           <Link key={href} href={href} className={adminPanel + " group flex min-w-0 items-start gap-4 p-4 transition-colors hover:border-periwinkle/60 hover:bg-ink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-periwinkle sm:p-5"}>

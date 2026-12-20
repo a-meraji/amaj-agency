@@ -22,9 +22,11 @@ async function readGrowth() {
     db.query<Lead>("select * from amaj_growth.inquiries where email not like '%@%.invalid' order by created_at desc limit 100"),
     db.query<{ event: typeof events[number]; total: number }>(
       "select event, coalesce(sum(hits),0)::integer as total from amaj_growth.daily_events where day >= (now() at time zone 'UTC')::date-6 group by event"),
-    db.query<{ total: number; new: number }>(
-      `select count(*) filter (where created_at >= now()-interval '7 days')::integer as total,
-              count(*) filter (where status='new')::integer as new
+    db.query<{ total: number; new: number; qualified: number; calls: number }>(
+      `select count(*) filter (where created_at >= (((now() at time zone 'UTC')::date-6)::timestamp at time zone 'UTC'))::integer as total,
+              count(*) filter (where status='new')::integer as new,
+              count(*) filter (where status='qualified')::integer as qualified,
+              count(*) filter (where status='call')::integer as calls
        from amaj_growth.inquiries where email not like '%@%.invalid'`),
   ]);
 }
@@ -43,12 +45,15 @@ async function LeadsContent() {
 
   return <div className="mx-auto max-w-6xl">
     <h1 className={pageTitle}>Growth & leads</h1>
-    <p className="mt-2 text-fg-muted-blue">Last 7 days. Activity counts aren’t unique visitors; received requests are confirmed database records.</p>
+    <p className="mt-2 text-fg-muted-blue">Last 7 UTC dates, including today. Requests count saved inquiries. Activity includes repeat visits.</p>
     <dl className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
       {stats.map(([label,total]) => <div className={adminPanel + " p-4"} key={label}>
         <dt className="text-sm text-fg-muted-blue">{label}</dt><dd className="mt-2 text-3xl font-bold">{total}</dd>
       </div>)}
     </dl>
+    <h2 className="mt-8 text-xl font-bold">Current pipeline · all dates</h2>
+    <p className="mt-2 text-fg-muted-blue">{counts.rows[0]?.qualified ?? 0} qualified · {counts.rows[0]?.calls ?? 0} at the call booked stage</p>
+    <p className="mt-2 text-sm text-fg-muted-blue">Check the school’s learner group, teaching problem and decision maker before marking an inquiry qualified.</p>
     <h2 className="mt-10 mb-3 text-xl font-bold">Recent inquiries · {counts.rows[0]?.new ?? 0} new</h2>
     {leads.rows.length === 0 && <p className="text-fg-muted-blue">No live inquiries yet.</p>}
     <ul className="grid gap-3">

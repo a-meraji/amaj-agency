@@ -11,4 +11,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Editorial work
 
 Before every article or cover, read [the handbook](public/editorial-handbook.md).
-Record the buyer question, evidence, visual rationale, rights and thumbnail review in the change. For Git guides update src/lib/content/editorial.ts and supply matching SVG and share PNG. Verify homepage, archive, article, sitemap and form route. Never reuse the retired /images/blog assets.
+Record the buyer question, evidence, visual rationale, rights and thumbnail review in the change. Publish guides through /admin/articles in Supabase only. Never add a hardcoded article or override a database record. Supply cover alt text, an original share image, a buyer prompt and a relevant essay slug where available. Verify homepage, archive, article, sitemap and form route. Never reuse the retired /images/blog assets.

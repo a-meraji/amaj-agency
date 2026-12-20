@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listEntries } from "@/lib/content/admin";
 import { collectionSchema, collections } from "@/lib/content/editor-fields";
-import { adminPanel, DashboardIcon, pageTitle, primaryButton } from "../dashboard-ui";
+import { adminPanel, descriptions, DashboardIcon, pageTitle, primaryButton } from "../dashboard-ui";
 
 export default async function CollectionPage({ params }: { params: Promise<{ collection: string }> }) {
   const parsed = collectionSchema.safeParse((await params).collection);
@@ -17,6 +17,9 @@ export default async function CollectionPage({ params }: { params: Promise<{ col
         <h1 className={pageTitle}>{label}</h1>
         <Link href={"/admin/" + collection + "/new"} className={primaryButton}>New {singular}</Link>
       </div>
+      <p className="mt-3 max-w-3xl text-fg-muted-blue">{descriptions[collection]}</p>
+      <p className="mt-2 text-sm text-fg-muted-blue">{entries.filter(item => item.is_published).length} published · {entries.filter(item => !item.is_published).length} drafts</p>
+      {collection === "articles" && <a className="inline-block mt-3 text-periwinkle underline" href="/editorial-handbook.md" target="_blank" rel="noopener">Article and cover handbook</a>}
       {entries.length === 0 ? (
         <p className={adminPanel + " mt-6 p-5 text-fg-muted-blue"}>There are no entries yet.</p>
       ) : (

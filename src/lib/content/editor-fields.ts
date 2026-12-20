@@ -6,6 +6,7 @@ type EditorField = {
   label: string;
   kind?: "textarea" | "number" | "date" | "checkbox" | "select" | "image";
   options?: readonly string[];
+  labels?: Record<string, string>;
   help?: string;
   optional?: boolean;
   min?: number;
@@ -29,10 +30,13 @@ export const collections: Record<Collection, { label: string; singular: string; 
     fields: [
       { name: "title", label: "Title", max: 200 },
       slug,
-      { name: "category", label: "Category", kind: "select", options: articleCategories },
+      { name: "category", label: "Category", kind: "select", options: articleCategories, labels: { product: "Assessment", engineering: "LMS decisions", design: "Multilingual learning", ai: "AI in education", growth: "School growth" } },
       { name: "excerpt", label: "Excerpt", kind: "textarea", max: 600 },
-      { name: "body", label: "Article body", kind: "textarea", max: 100000, optional: true },
+      { name: "body", label: "Article body", kind: "textarea", max: 100000, optional: true, help: "Separate paragraphs with a blank line. Start a heading with ## followed by a space." },
       image,
+      { name: "image_alt", label: "Cover alt text", max: 300, optional: true, help: "Describe the visual idea. Required for publication." },
+      { name: "essay_slug", label: "Related AminDev essay slug", optional: true, max: 100, help: "Optional. Use only the part after /essays/." },
+      { name: "inquiry_prompt", label: "Invitation to discuss a project", kind: "textarea", optional: true, max: 600, help: "What should the school bring to a first conversation?" },
       { name: "publish_date", label: "Published date", kind: "date" },
       { name: "read_minutes", label: "Reading time in minutes", kind: "number", min: 1, max: 180, defaultValue: 5 },
       { name: "is_featured", label: "Feature on the homepage", kind: "checkbox" },

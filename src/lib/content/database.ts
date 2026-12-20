@@ -14,6 +14,9 @@ export type Article = ContentEntry & {
   title: string;
   excerpt: string;
   body: string;
+  image_alt: string;
+  inquiry_prompt: string;
+  essay_slug: string;
   category: ArticleCategory;
   image_path: string;
   publish_date: string;
@@ -21,7 +24,7 @@ export type Article = ContentEntry & {
   is_featured: boolean;
 };
 
-export type ArticleSummary = Omit<Article, "body">;
+export type ArticleSummary = Omit<Article, "body" | "image_alt" | "inquiry_prompt" | "essay_slug">;
 
 export type Project = ContentEntry & {
   name: string;

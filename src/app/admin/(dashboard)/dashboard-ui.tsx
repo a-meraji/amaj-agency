@@ -27,12 +27,12 @@ export function DashboardIcon({ name, className = "size-5" }: {
   );
 }
 
-const descriptions = {
-  articles: "Write, edit, and publish articles.",
-  projects: "Manage the work featured on your site.",
-  staff: "Keep team profiles up to date.",
-  testimonials: "Manage customer quotes on the homepage.",
-  contact_links: "Update the ways visitors can reach you.",
+export const descriptions = {
+  articles: "Help schools decide what to build, extend or replace. Include evidence and a next step.",
+  projects: "Order the homepage carousel. Lead with a learning platform and link to the case study.",
+  staff: "Describe who handles teaching workflows, product delivery and engineering. Use verified roles.",
+  testimonials: "Publish approved client quotes only. Keep unsupported learning outcomes out of testimonials.",
+  contact_links: "Manage secondary contact channels. The project form remains the main route for school inquiries.",
 };
 
 export const dashboardLinks = [
@@ -40,8 +40,8 @@ export const dashboardLinks = [
   ...collectionNames.map(icon => ({
     icon, label: collections[icon].label, href: "/admin/" + icon, description: descriptions[icon],
   })),
-  { icon: "media", label: "Media library", href: "/admin/media", description: "Upload and manage files." },
-  { icon: "contact_links", label: "Growth & leads", href: "/admin/leads", description: "Review inquiry pipeline and site activity." },
+  { icon: "media", label: "Media library", href: "/admin/media", description: "Review guide covers and upload original artwork without student records." },
+  { icon: "contact_links", label: "Growth & leads", href: "/admin/leads", description: "Review school inquiries, qualified opportunities and booked calls." },
   { icon: "settings", label: "Site settings", href: "/admin/settings", description: "Edit site-wide contact and footer text." },
 ] as const;
 

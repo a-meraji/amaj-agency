@@ -141,7 +141,7 @@ function Field({
       {kind === "select" ? (
         <select {...properties} onChange={event => change(event.target.value)}>
           <option value="" disabled>Select an option</option>
-          {options?.map(option => <option value={option} key={option}>{option}</option>)}
+          {options?.map(option => <option value={option} key={option}>{field.labels?.[option] ?? option}</option>)}
         </select>
       ) : kind === "textarea" ? (
         <textarea {...properties} maxLength={field.max} rows={name === "body" ? 12 : 4} onChange={event => change(event.target.value)} />

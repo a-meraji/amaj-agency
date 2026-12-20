@@ -4,7 +4,6 @@ import { connection } from "next/server";
 import { cache } from "react";
 import type { ArticleSummary, Database } from "./database";
 import { retired } from "@/lib/content/retired";
-import { guides, includeEditorialArticles } from "./editorial";
 import { supabaseConfig } from "../supabase/config";
 
 const summaryColumns =
@@ -35,13 +34,11 @@ export async function getPublishedArticles(): Promise<ArticleSummary[]> {
   const rows = read(await publishedArticleSummaries(db)
     .order("publish_date", { ascending: false })
     .order("slug")) ?? [];
-  return includeEditorialArticles(rows).sort((a, b) => b.publish_date.localeCompare(a.publish_date) || a.slug.localeCompare(b.slug));
+  return rows;
 }
 
 export const getPublishedArticle = cache(async (slug: string) => {
   if (retired.has(slug)) return null;
-  const guide = guides.find(item => item.article.slug === slug);
-  if (guide) return guide.article;
   if (slug.length > 100 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return null;
   const db = await publicClient();
   return read(await db.from("articles")
@@ -80,7 +77,7 @@ export const getHomepageContent = cache(async () => {
   ]);
 
   return {
-    articles: includeEditorialArticles(read(articles) ?? [])
+    articles: (read(articles) ?? [])
       .sort((a, b) => Number(b.is_featured) - Number(a.is_featured)
         || b.publish_date.localeCompare(a.publish_date)
         || a.slug.localeCompare(b.slug))

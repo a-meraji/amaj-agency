@@ -28,6 +28,7 @@ export default async function EditEntryPage({ params }: { params: Promise<{ coll
     <>
       <Link href={`/admin/${collection}`} className="text-sm text-periwinkle hover:underline">← {label}</Link>
       <h1 className="mt-2 text-[28px] leading-tight font-bold tracking-tight sm:text-h2">{isNew ? "New" : "Edit"} {singular}</h1>
+      {collection === "articles" && entry?.is_published && <Link className="mt-3 inline-block text-periwinkle underline" href={`/blogs/${entry.slug}`} target="_blank">View published article</Link>}
       <ContentForm key={id} fields={fields} initial={initial} images={images} save={saveEntry.bind(null, collection, isNew ? null : id)} />
       {entry && <DeleteForm label={singular} remove={deleteEntry.bind(null, collection, id)} />}
     </>

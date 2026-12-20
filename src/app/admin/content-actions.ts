@@ -6,7 +6,6 @@ import { z } from "zod";
 import { requireContentAdmin } from "@/lib/content/authorization";
 import { collectionSchema, type Collection } from "@/lib/content/editor-fields";
 import { retired } from "@/lib/content/retired";
-import { guides } from "@/lib/content/editorial";
 import { entrySchema, recordIdSchema, settingsSchema } from "@/lib/content/validation";
 
 function validationErrors(error: z.ZodError) {
@@ -43,6 +42,7 @@ function writeEntry(client: AdminClient, entry: z.output<typeof entrySchema>, id
 function refreshPublicPages(collection?: Collection) {
   revalidatePath("/");
   if (collection === "testimonials") return;
+  revalidatePath("/sitemap.xml");
   revalidatePath("/blogs");
   revalidatePath("/blogs/[slug]", "page");
 }
@@ -64,11 +64,11 @@ export async function saveEntry(
 
   if (input.data.collection === "articles" && input.data.fields.is_published) {
     const { slug, image_path, body } = input.data.fields;
-    if (retired.has(slug) || guides.some(item => item.article.slug === slug)) {
-      return { message: "This address is retired or managed in Git. Choose a new slug." };
+    if (retired.has(slug)) {
+      return { message: "This address is retired. Choose a new slug." };
     }
-    if (!body.trim() || image_path.startsWith("/images/blog/") || form.get("editorial_review") !== "on") {
-      return { message: "Add the article text, use a new cover and confirm the editorial review before publishing." };
+    if (!input.data.fields.image_alt || !body.trim() || image_path.startsWith("/images/blog/") || form.get("editorial_review") !== "on") {
+      return { message: "Add article text and cover alt text, use an original cover and confirm the editorial review before publishing." };
     }
   }
   const { data, error } = await writeEntry(client, input.data, id).select("id").maybeSingle();
