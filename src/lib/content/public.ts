@@ -76,7 +76,11 @@ export const getHomepageContent = cache(async () => {
   ]);
 
   return {
-    articles: includeEditorialArticles(read(articles) ?? []).slice(0, 6),
+    articles: includeEditorialArticles(read(articles) ?? [])
+      .sort((a, b) => Number(b.is_featured) - Number(a.is_featured)
+        || b.publish_date.localeCompare(a.publish_date)
+        || a.slug.localeCompare(b.slug))
+      .slice(0, 6),
     projects: read(projects) ?? [],
     staff: read(staff) ?? [],
     contactLinks: read(contactLinks) ?? [],
