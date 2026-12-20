@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectPage() {
-  // Match the root zoom breakpoints in globals.css, without changing global scaling.\n  return <div className="flex min-h-dvh flex-col min-[1024px]:min-h-[125dvh] min-[1920px]:min-h-[111.111112dvh] min-[2200px]:min-h-dvh">
+  // Match the root zoom breakpoints in globals.css, without changing global scaling.
+  return <div className="flex min-h-dvh flex-col min-[1024px]:min-h-[125dvh] min-[1920px]:min-h-[111.111112dvh] min-[2200px]:min-h-dvh">
     <Navbar />
     <main className="mx-auto w-full max-w-6xl flex-1 px-6 pt-32 pb-24 text-white sm:px-10 lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16 lg:pt-40">
       <div className="mb-8 lg:mb-0">
