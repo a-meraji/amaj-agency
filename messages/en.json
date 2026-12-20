@@ -19,9 +19,9 @@
   "Hero": {
     "titleLine1": "Custom learning and",
     "titleLine2": "assessment platforms",
-    "subtitle": "We build software for education businesses that have outgrown generic course tools. Bring lessons, practice, exams and learner progress together.",
+    "subtitle": "We help education teams build software for the way they teach, practise and assess.",
     "primaryCta": "Discuss your platform",
-    "secondaryCta": "See Mimmo Academy",
+    "secondaryCta": "Explore our work",
     "trustedBy": "Teams we’ve worked with",
     "clientsLabel": "Client logos"
   },
@@ -29,23 +29,23 @@
     "eyebrow": "What we do",
     "titleLight": "What We Build",
     "titleBold": "for Educators",
-    "subtitle": "One platform for teaching, practice, testing and progress.",
+    "subtitle": "Bring the parts of your learning experience that need to work together into one platform.",
     "items": {
       "ai": {
-        "title": "Learning & practice",
-        "description": "Courses, exercises and review in one place."
+        "title": "Learning and practice",
+        "description": "Give learners one place to move from a lesson to the exercises that reinforce it."
       },
       "uiux": {
-        "title": "Exams & assessment",
-        "description": "Build practice tests, timed exams and useful feedback."
+        "title": "Exams and feedback",
+        "description": "Show why an answer was wrong and send learners to the right practice."
       },
       "dev": {
-        "title": "Learner profiles",
-        "description": "Make strengths, gaps and next steps visible."
+        "title": "Learner progress",
+        "description": "Show what learners have completed and which topics they can revisit."
       },
       "marketing": {
-        "title": "Platform development",
-        "description": "Design and build a platform around how you teach."
+        "title": "Custom platform development",
+        "description": "Replace a workflow your current tools can’t handle, or build a platform around it."
       }
     }
   },
@@ -53,34 +53,38 @@
     "eyebrow": "Our work",
     "titleLight": "Selected",
     "titleBold": "Projects",
-    "subtitle": "Explore products Amaj has designed and built.",
+    "subtitle": "See what we’ve designed and built across education, healthcare and beyond.",
     "previous": "Previous project",
     "next": "Next project",
     "viewProject": "View {name} case study",
     "carouselLabel": "Featured projects",
     "goTo": "Show {name}",
-    "slideStatus": "{name}, project {index} of {total}"
+    "slideStatus": "{name}, project {index} of {total}",
+    "caseStudy": "Read case study",
+    "projectSite": "Visit project"
   },
   "Team": {
     "eyebrow": "Our team",
     "previous": "Previous team member",
     "next": "Next team member",
     "scrollPrompt": "Scroll down",
-    "scrollToTestimonials": "Scroll down to testimonials"
+    "scrollToTestimonials": "Scroll down to testimonials",
+    "title": "Meet the team",
+    "subtitle": "The people behind design, engineering and project delivery."
   },
   "Testimonials": {
     "eyebrow": "Client testimonials",
     "titleLine1": "What Our",
     "titleBold": "Clients",
     "titleEnd": "Say",
-    "subtitle": "Real feedback from the people we’ve worked with."
+    "subtitle": "In their own words, what our clients valued about working with us."
   },
   "Blog": {
     "eyebrow": "Amaj blog",
-    "titleLight": "Latest",
-    "titleBold": "Articles",
-    "subtitle": "Articles, ideas, and practical lessons on product, engineering, design, and growth from the Amaj team.",
-    "viewAll": "View All",
+    "titleLight": "Practical",
+    "titleBold": "Insights",
+    "subtitle": "Lessons on building and improving learning products, software and the systems behind them.",
+    "viewAll": "Read all articles",
     "minRead": "{minutes} min read"
   },
   "Footer": {
