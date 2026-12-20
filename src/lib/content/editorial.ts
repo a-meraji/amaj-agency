@@ -1,3 +1,4 @@
+import { retired } from "./retired";
 import type { Article, ArticleSummary } from "./database";
 
 const body: ReadonlyArray<readonly ["heading" | "paragraph", string]> = [
@@ -114,9 +115,6 @@ export const guides: Guide[] = [
       ["paragraph", "Run the review on ten difficult items before pricing the full bank. Record the minutes spent on translation, subject review and phone checks separately. That gives your school a basis for estimating the next batch and deciding who owns each correction."],
     ]),
 ];
-
-export const retired = new Set(["product-thinking", "engineering-scale", "better-ux",
-  "sustainable-growth", "ai-agents-production", "resilient-frontend"]);
 
 export function includeEditorialArticles(rows: ArticleSummary[]): ArticleSummary[] {
   const summaries = guides.map(({ article }) => {

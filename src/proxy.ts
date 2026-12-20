@@ -1,3 +1,4 @@
+import { retired } from "@/lib/content/retired";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/lib/content/database";
@@ -11,6 +12,18 @@ function adminResponse(request: NextRequest) {
 }
 
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (pathname.startsWith("/blogs/")) {
+    if (!retired.has(pathname.slice("/blogs/".length))) return NextResponse.next();
+    return new NextResponse(
+      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Article retired | Amaj Agency</title>
+      <main style="max-width:36rem;margin:15vh auto;padding:1.5rem;font:1.2rem/1.6 system-ui">
+      <h1>This article has been retired.</h1>
+      <a href="/blogs">Explore Amaj’s learning platform guides</a></main></html>`,
+      { status: 410, headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex" } },
+    );
+  }
   let response = adminResponse(request);
   if (!request.cookies.getAll().some(({ name }) => name.startsWith("sb-") && name.includes("-auth-token"))) {
     return response;
@@ -36,4 +49,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+export const config = { matcher: ["/admin/:path*", "/blogs/:slug"] };

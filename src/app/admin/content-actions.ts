@@ -5,7 +5,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireContentAdmin } from "@/lib/content/authorization";
 import { collectionSchema, type Collection } from "@/lib/content/editor-fields";
-import { guides, retired } from "@/lib/content/editorial";
+import { retired } from "@/lib/content/retired";
+import { guides } from "@/lib/content/editorial";
 import { entrySchema, recordIdSchema, settingsSchema } from "@/lib/content/validation";
 
 function validationErrors(error: z.ZodError) {

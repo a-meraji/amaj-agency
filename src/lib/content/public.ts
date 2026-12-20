@@ -3,7 +3,8 @@ import { createClient } from "@supabase/supabase-js";
 import { connection } from "next/server";
 import { cache } from "react";
 import type { ArticleSummary, Database } from "./database";
-import { guides, retired, includeEditorialArticles } from "./editorial";
+import { retired } from "@/lib/content/retired";
+import { guides, includeEditorialArticles } from "./editorial";
 import { supabaseConfig } from "../supabase/config";
 
 const summaryColumns =
