@@ -7,3 +7,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Editorial work
+
+Before every article or cover, read [the handbook](public/editorial-handbook.md).
+Record the buyer question, evidence, visual rationale, rights and thumbnail review in the change. For Git guides update src/lib/content/editorial.ts and supply matching SVG and share PNG. Verify homepage, archive, article, sitemap and form route. Never reuse the retired /images/blog assets.

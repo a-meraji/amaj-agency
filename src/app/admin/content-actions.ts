@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireContentAdmin } from "@/lib/content/authorization";
 import { collectionSchema, type Collection } from "@/lib/content/editor-fields";
+import { guides, retired } from "@/lib/content/editorial";
 import { entrySchema, recordIdSchema, settingsSchema } from "@/lib/content/validation";
 
 function validationErrors(error: z.ZodError) {
@@ -60,6 +61,15 @@ export async function saveEntry(
   const input = entrySchema.safeParse({ collection, fields: Object.fromEntries(form) });
   if (!input.success) return { message: "Check the highlighted fields.", fields: validationErrors(input.error) };
 
+  if (input.data.collection === "articles" && input.data.fields.is_published) {
+    const { slug, image_path, body } = input.data.fields;
+    if (retired.has(slug) || guides.some(item => item.article.slug === slug)) {
+      return { message: "This address is retired or managed in Git. Choose a new slug." };
+    }
+    if (!body.trim() || image_path.startsWith("/images/blog/") || form.get("editorial_review") !== "on") {
+      return { message: "Add the article text, use a new cover and confirm the editorial review before publishing." };
+    }
+  }
   const { data, error } = await writeEntry(client, input.data, id).select("id").maybeSingle();
   if (error?.code === "23505") {
     return { message: "This URL slug is already in use.", fields: { slug: "Choose a unique slug." } };

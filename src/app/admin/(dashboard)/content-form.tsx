@@ -30,6 +30,15 @@ export function ContentForm({
 
   return (
     <form action={action} className={adminPanel + " mt-6 grid gap-5 p-4 sm:p-6 lg:grid-cols-2"}>
+      {fields.some(field => field.name === "body") && (
+        <div className="lg:col-span-2">
+          <a className="underline" href="/editorial-handbook.md" target="_blank" rel="noopener">Read the article and cover handbook</a>
+          <label className="mt-3 flex items-start gap-2">
+            <input type="checkbox" name="editorial_review" className="mt-1 size-5" />
+            I checked the school’s decision, evidence, next step and original cover at thumbnail size. Required to publish.
+          </label>
+        </div>
+      )}
       {fields.map(field => {
         const wide = field.kind === "image" || field.kind === "textarea";
         const change = (value: string | boolean) =>

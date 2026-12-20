@@ -79,7 +79,7 @@
     "eyebrow": "Amaj blog",
     "titleLight": "Latest",
     "titleBold": "Articles",
-    "subtitle": "Articles, ideas, and practical lessons on product, engineering, design, and growth from the Amaj team.",
+    "subtitle": "Practical guides for schools planning their next course, mock exam or platform upgrade.",
     "viewAll": "View All",
     "minRead": "{minutes} min read"
   },
@@ -94,16 +94,16 @@
     }
   },
   "BlogsPage": {
-    "eyebrow": "Amaj Blog & Insights",
-    "titleLight": "Explore Our",
-    "titleBold": "Latest Articles",
-    "subtitle": "Articles, frameworks, and practical lessons on engineering, product design, AI, and growth from the Amaj team.",
+    "eyebrow": "For schools and academies",
+    "titleLight": "Learning platform",
+    "titleBold": "decisions",
+    "subtitle": "Decide what to keep, what to build and what to ask a supplier to demonstrate before you sign.",
     "allCategories": "All Categories",
     "categories": {
       "all": "All",
-      "product": "Product Thinking",
-      "engineering": "Engineering",
-      "design": "UI/UX Design",
+      "product": "Assessment",
+      "engineering": "LMS decisions",
+      "design": "Multilingual learning",
       "ai": "AI & Automation",
       "growth": "Growth & Marketing"
     },

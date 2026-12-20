@@ -35,10 +35,14 @@ export function GrowthAnalytics() {
     try {
       const params = new URLSearchParams(window.location.search);
       if (allowsGrowthTracking() && params.has("utm_source")) {
+        sessionStorage.removeItem("amaj-guide");
         sessionStorage.setItem("amaj-campaign", JSON.stringify({
           source: params.get("utm_source")?.slice(0,48),
           campaign: params.get("utm_campaign")?.slice(0,72),
         }));
+      }
+      if (allowsGrowthTracking() && /^\/blogs\/[a-z0-9-]{1,72}$/.test(pathname)) {
+        sessionStorage.setItem("amaj-guide", pathname.slice(7));
       }
     } catch { /* No storage needed for analytics. */ }
     recordGrowth("page_view", page);

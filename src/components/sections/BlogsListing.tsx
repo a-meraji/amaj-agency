@@ -95,7 +95,7 @@ export function BlogsListing({ articles }: { articles: ArticleSummary[] }) {
             aria-label="Filter blog by category"
             className="flex flex-wrap items-center gap-2 sm:gap-2.5"
           >
-            {categories.map((key) => {
+            {categories.filter(key => key === "all" || articles.some(a => a.category === key)).map((key) => {
               const isActive = activeCategory === key;
               return (
                 <button

@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { connection } from "next/server";
 import { cache } from "react";
 import type { ArticleSummary, Database } from "./database";
-import { examFeedback, includeEditorialArticles } from "./editorial";
+import { guides, retired, includeEditorialArticles } from "./editorial";
 import { supabaseConfig } from "../supabase/config";
 
 const summaryColumns =
@@ -25,7 +25,8 @@ function read<T>(response: { data: T; error: { code: string; message: string } |
 }
 
 function publishedArticleSummaries(db: Awaited<ReturnType<typeof publicClient>>) {
-  return db.from("articles").select(summaryColumns).eq("is_published", true);
+  return db.from("articles").select(summaryColumns).eq("is_published", true)
+    .not("slug", "in", `(${[...retired].join(",")})`);
 }
 
 export async function getPublishedArticles(): Promise<ArticleSummary[]> {
@@ -37,7 +38,9 @@ export async function getPublishedArticles(): Promise<ArticleSummary[]> {
 }
 
 export const getPublishedArticle = cache(async (slug: string) => {
-  if (slug === examFeedback.slug) return examFeedback;
+  if (retired.has(slug)) return null;
+  const guide = guides.find(item => item.article.slug === slug);
+  if (guide) return guide.article;
   if (slug.length > 100 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return null;
   const db = await publicClient();
   return read(await db.from("articles")

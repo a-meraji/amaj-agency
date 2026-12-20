@@ -1,18 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
-<rect width="1200" height="675" fill="#121a35"/>
-<g fill="none" stroke="#394a77" stroke-width="2">
-<path d="M75 132h1050M75 543h1050" />
-<path d="M323 313h180m198 0h180" />
-</g>
-<g fill="#1e2a4c" stroke="#8ca4f8" stroke-width="3">
-<circle cx="225" cy="313" r="95" /><circle cx="600" cy="313" r="95" /><circle cx="975" cy="313" r="95" />
-</g>
-<g fill="none" stroke="#c0ceff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-<path d="M199 282h52v64h-52zM210 297h30m-30 15h18m-18 15h23" />
-<path d="M560 294c17-8 29-8 40 4 11-12 23-12 40-4v49c-17-8-29-8-40 4-11-12-23-12-40-4zm40 4v49"/>
-<path d="M1001 306a30 30 0 1 0-5 28m4-52 2 24-23-1m-15 17 10 10 16-17" />
-</g>
-<g fill="#e1e8ff" font-family="system-ui, sans-serif" font-size="29" font-weight="600" text-anchor="middle">
-<text x="225" y="458">Review the mistake</text><text x="600" y="458">Open the topic</text><text x="975" y="458">Practise again</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" fill="#151e36">
+<rect width="1200" height="675" fill="#f6f3ea"/>
+<g stroke="#151e36" stroke-width="18" fill="none">
+<circle cx="400" cy="310" r="66"/><circle cx="600" cy="310" r="66"/><circle cx="800" cy="310" r="66"/>
+<path d="M359 269l82 82m0-82-82 82"/>
+</g><path d="M400 421v19a72 72 0 0 0 72 72h256a72 72 0 0 0 72-72v-16" fill="none" stroke="#3154ec" stroke-width="20"/>
+<path d="M747 446l53-68 53 68" fill="#3154ec"/>
+<circle cx="600" cy="310" r="38" fill="#151e36"/>
 </svg>

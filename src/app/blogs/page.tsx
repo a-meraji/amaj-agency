@@ -8,9 +8,9 @@ import { getPublishedArticles, getSiteSettings } from "@/lib/content/public";
 
 export const metadata: Metadata = {
   alternates: { canonical: siteUrl("/blogs") },
-  title: "Blog & Articles — Amaj Agency",
+  title: "Learning platform guides for schools — Amaj Agency",
   description:
-    "Articles, ideas, and practical lessons on engineering, product design, AI, and growth from the Amaj team.",
+    "Guides for schools choosing an LMS, designing bilingual mock exams and connecting results to practice.",
 };
 
 export default function BlogsPage() {

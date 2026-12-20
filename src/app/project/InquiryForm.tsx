@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useRef, useState } from "react";
-import { recordGrowth } from "@/components/GrowthAnalytics";
+import { allowsGrowthTracking, recordGrowth } from "@/components/GrowthAnalytics";
 import { entries } from "@/lib/growth/input";
 import { submitInquiry } from "./actions";
 
@@ -18,9 +18,11 @@ export function InquiryForm() {
     const entry = params.get("from");
     if (entries.some(item => item === entry)) data.set("entry", entry!);
     try {
-      const campaign = JSON.parse(sessionStorage.getItem("amaj-campaign") ?? "null");
-      data.set("source", params.get("utm_source") ?? campaign?.source ?? "");
-      data.set("campaign", params.get("utm_campaign") ?? campaign?.campaign ?? "");
+      const campaign = allowsGrowthTracking() && JSON.parse(sessionStorage.getItem("amaj-campaign") ?? "null");
+      const guide = allowsGrowthTracking() && !params.has("utm_source") && !campaign?.source
+        ? sessionStorage.getItem("amaj-guide") : null;
+      data.set("source", params.get("utm_source") ?? campaign?.source ?? (guide ? "blog" : ""));
+      data.set("campaign", params.get("utm_campaign") ?? campaign?.campaign ?? guide ?? "");
     } catch { /* Browser storage is optional. */ }
     return submitInquiry(previous, data);
   }, { status: "idle" });
