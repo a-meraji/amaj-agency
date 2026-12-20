@@ -4,6 +4,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GridBackdrop } from "@/components/ui/GridBackdrop";
 import {
   ServiceAiIcon,
+  ServiceArrow,
   ServiceDevIcon,
   ServiceMarketingIcon,
   ServiceUiUxIcon,
@@ -30,7 +31,7 @@ export async function Services() {
   return (
     <section
       id="services"
-      className="relative isolate scroll-mt-24 overflow-hidden bg-ink-900 lg:bg-ink-950"
+      className="relative isolate overflow-hidden bg-ink-900 lg:bg-ink-950"
     >
       <GridBackdrop className="-z-10 [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]" />
 
@@ -119,6 +120,17 @@ function ServiceCard({
         </p>
       </div>
 
+      {/* "Learn more" affordance — decorative until service pages exist */}
+      <span
+        aria-hidden="true"
+        className={
+          "flex size-[32px] shrink-0 items-center justify-center rounded-full border-[0.5px] border-[#8392c3]/70 bg-[#121c34]/50 text-[#afc0ed] " +
+          "transition-[background-color,border-color,color] duration-300 group-hover:border-periwinkle group-hover:bg-brand/25 group-hover:text-white " +
+          "lg:h-[38px] lg:w-[48px] lg:rounded-[20px] lg:border-[1.1px] lg:border-[#6d7499]/45 lg:bg-[#11162d]/18 lg:text-[#f5f5ff]"
+        }
+      >
+        <ServiceArrow className="size-[16.5px] stroke-[1.46] transition-transform duration-300 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 lg:size-[20px] lg:stroke-[1.7]" />
+      </span>
     </article>
   );
 }

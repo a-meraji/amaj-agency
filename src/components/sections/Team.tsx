@@ -1,30 +1,53 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { TeamWatermark } from "@/components/icons/brand";
 import type { StaffMember } from "@/lib/content/database";
-import { imageUrl } from "@/lib/content/presentation";
+import { TeamCarousel } from "./TeamCarousel";
 
+/*
+ * Figma: "OUR TEAM" (106:806, 1672×941) and "MOBILE 04 — Our Team" (176:907, @2x).
+ * Background: #09122f (ink-900) with subtle grid and ambient lighting.
+ * Mobile content is shifted up 31px like other sections.
+ */
 export async function Team({ members }: { members: StaffMember[] }) {
   const t = await getTranslations("Team");
   if (members.length === 0) return <div id="team" />;
 
   return (
-    <section id="team" aria-labelledby="team-heading" className="scroll-mt-24 border-y border-[#35436b]/60 px-6 py-16 sm:px-10 lg:py-24">
-      <div className="mx-auto max-w-6xl">
-        <Eyebrow tone="periwinkle" endLine="w-24">{t("eyebrow")}</Eyebrow>
-        <h2 id="team-heading" className="mt-4 text-4xl font-semibold tracking-tight text-white">{t("title")}</h2>
-        <p className="mt-3 max-w-xl text-base leading-7 text-[#bdc7e4]">{t("subtitle")}</p>
-        <ul className="mt-8 grid list-none gap-x-7 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-          {members.map((member) => (
-            <li key={member.id} className="flex min-w-0 items-center gap-4">
-              <Image src={imageUrl(member.image_path)} alt="" width={64} height={64} className="size-16 shrink-0 rounded-full object-cover object-top" />
-              <div>
-                <h3 className="font-semibold text-white">{member.name}</h3>
-                <p className="mt-1 text-sm leading-6 text-[#bdc7e4]">{member.role}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+    <section
+      id="team"
+      className={members.length === 1
+        ? "relative isolate bg-transparent h-screen"
+        : "relative isolate bg-transparent h-[240vh] lg:h-[280vh]"}
+    >
+      {/* Pinned sticky viewport container: fits viewport on all screens without overflowing */}
+      <div className="sticky top-0 flex h-screen lg:h-screen lg:max-h-[941px] flex-col justify-start overflow-hidden lg:overflow-visible">
+        {/* Decorative ambient violet/indigo bloom */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/4 end-0 -z-10 h-[380px] w-[450px] rounded-full bg-[#4633ff]/12 blur-[90px] lg:h-[550px] lg:w-[650px]"
+        />
+
+        {/* Desktop static watermark logo: matching Figma x:832, y:181 (476x431) behind member right shoulder */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute hidden lg:block -z-10 text-[#6078da]/25 start-1/2 translate-x-[0px] rtl:-translate-x-[476px] top-[181px] w-[476px] h-[431px]"
+        >
+          <TeamWatermark className="h-full w-full" />
+        </div>
+
+        <div className="relative mx-auto flex h-full max-w-[1672px] flex-col justify-start px-6 pt-[95px] pb-0 lg:px-[140px] xl:px-[216px] lg:pt-[80px] xl:pt-[114px] lg:pb-0 w-full">
+          <header className="reveal relative z-10">
+            <Eyebrow
+              tone="periwinkle"
+              endLine="w-[232.5px] lg:w-[352px]"
+            >
+              {t("eyebrow")}
+            </Eyebrow>
+          </header>
+
+          <TeamCarousel members={members} />
+        </div>
       </div>
     </section>
   );
