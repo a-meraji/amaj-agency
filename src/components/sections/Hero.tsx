@@ -3,6 +3,55 @@ import { getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/ui/Button";
 import { GridBackdrop } from "@/components/ui/GridBackdrop";
 
+const CLIENTS = [
+  {
+    id: "mimmo",
+    name: "Mimmo",
+    src: "/images/clients/mimmo.png",
+    width: 232,
+    height: 148,
+    className: "h-[22px] w-auto opacity-70 lg:h-[38px] lg:opacity-[0.62]",
+  },
+  {
+    id: "bm",
+    name: "BM",
+    src: "/images/clients/bm.png",
+    width: 460,
+    height: 500,
+    className: "h-[26px] w-auto opacity-70 lg:h-[45px] lg:opacity-[0.62]",
+  },
+  {
+    id: "rahino",
+    name: "Rahino Academy",
+    src: "/images/clients/rahino.png",
+    width: 1014,
+    height: 414,
+    className: "h-[22px] w-auto opacity-70 lg:h-[38px] lg:opacity-[0.62]",
+  },
+  {
+    id: "pixel-c",
+    name: "Pixel C",
+    src: "/images/clients/pixel-c.png",
+    width: 224,
+    height: 244,
+    className: "h-[20px] w-auto opacity-70 lg:h-[33px] lg:opacity-[0.62]",
+  },
+  {
+    id: "blue-clinic",
+    name: "Blue Clinic",
+    src: "/images/clients/blue-clinic.png",
+    width: 722,
+    height: 321,
+    className: "h-[22px] w-auto opacity-70 lg:h-[38px] lg:opacity-[0.62]",
+  },
+];
+
+/*
+ * Figma: "HERo" (4:2, 1672×941) and "MOBILE 01 — Hero" (176:678, 853×1844 @2x).
+ * Vertical rhythm is taken 1:1 from the frames. On mobile, the frame's 55px
+ * status-bar offset is dropped (nav sits 24px from the top), so all mobile
+ * content is shifted up by 31px.
+ */
 export async function Hero() {
   const t = await getTranslations("Hero");
 
@@ -13,7 +62,7 @@ export async function Hero() {
     >
       <HeroBackground />
 
-      <div className="relative mx-auto flex max-w-[1672px] flex-col items-center px-6 pt-40 pb-24 text-center sm:pb-28 lg:pt-52 lg:pb-32">
+      <div className="relative mx-auto flex max-w-[1672px] flex-col items-center px-6 pt-[174.5px] pb-[146px] text-center lg:pt-[252px] lg:pb-[30px]">
         <h1 className="font-normal">
           <span
             className={
@@ -48,13 +97,67 @@ export async function Hero() {
           <ButtonLink href="/project?from=hero" variant="primary" arrow>
             {t("primaryCta")}
           </ButtonLink>
-          <ButtonLink href="#work" variant="secondary">
+          <ButtonLink href="/work/mimmo-academy" variant="secondary">
             {t("secondaryCta")}
           </ButtonLink>
         </div>
 
+        <TrustRow caption={t("trustedBy")} label={t("clientsLabel")} />
       </div>
     </section>
+  );
+}
+
+function TrustRow({ caption, label }: { caption: string; label: string }) {
+  return (
+    <div className="animate-fade mt-[73.5px] w-full [--delay:800ms] lg:mt-[218px]">
+      {/* Caption flanked by hairlines */}
+      <div className="flex items-start justify-center gap-[19px] lg:gap-[21px]">
+        <span
+          aria-hidden="true"
+          className="mt-[8px] h-px max-w-[45.5px] flex-1 bg-[#9ba8d0]/80 lg:mt-[17px] lg:max-w-[301px] lg:bg-[#84869a]/46"
+        />
+        <p
+          className={
+            "shrink-0 text-[12px] leading-[16px] font-medium tracking-[0.19em] text-fg uppercase " +
+            "lg:text-overline lg:leading-[20px] lg:tracking-overline lg:text-fg-muted"
+          }
+        >
+          {caption}
+        </p>
+        <span
+          aria-hidden="true"
+          className="mt-[8px] h-px max-w-[45.5px] flex-1 bg-[#9ba8d0]/80 lg:mt-[17px] lg:max-w-[301px] lg:bg-[#84869a]/46"
+        />
+      </div>
+
+      {/* Client logos (placeholders in Figma) */}
+      <ul
+        aria-label={label}
+        dir="ltr"
+        className="mx-auto mt-[24.5px] grid max-w-[392.5px] grid-cols-5 lg:mt-[34px] lg:max-w-[1270px]"
+      >
+        {CLIENTS.map((client, i) => (
+          <li
+            key={client.id}
+            className={
+              "relative flex h-[34px] items-center justify-center lg:h-[50px] " +
+              (i > 0
+                ? "lg:before:absolute lg:before:start-0 lg:before:inset-y-0 lg:before:w-px lg:before:bg-[#9499b3]/51"
+                : "")
+            }
+          >
+            <Image
+              src={client.src}
+              alt={client.name}
+              width={client.width}
+              height={client.height}
+              className={client.className}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
