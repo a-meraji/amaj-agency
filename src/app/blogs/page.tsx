@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import { Suspense } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -6,6 +7,7 @@ import { BlogsListing } from "@/components/sections/BlogsListing";
 import { getPublishedArticles, getSiteSettings } from "@/lib/content/public";
 
 export const metadata: Metadata = {
+  alternates: { canonical: siteUrl("/blogs") },
   title: "Blog & Articles — Amaj Agency",
   description:
     "Articles, ideas, and practical lessons on engineering, product design, AI, and growth from the Amaj team.",

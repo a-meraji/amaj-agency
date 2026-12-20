@@ -11,10 +11,11 @@ const FOOTER_LINKS = [
   { key: "contact", href: "#contact" },
 ] as const;
 
+const buildYear = new Date().getUTCFullYear();
+
 export async function Footer({ tagline }: { tagline?: string }) {
   const t = await getTranslations("Footer");
   const navT = await getTranslations("Nav");
-  const currentYear = new Date().getUTCFullYear();
 
   return (
     <footer className="relative border-t border-[#1d274f] bg-[#070c20] text-[#a5b4dc]">
@@ -57,7 +58,7 @@ export async function Footer({ tagline }: { tagline?: string }) {
         {/* Bottom subtle divider & copyright */}
         <div className="mt-8 border-t border-white/5 pt-6 flex flex-col items-center justify-between gap-3 text-[12px] text-[#7180aa] sm:flex-row">
           <p>
-            © {currentYear} Amaj Agency. {t("rights")}
+            © {buildYear} Amaj Agency. {t("rights")}
           </p>
           <BackToTop />
         </div>

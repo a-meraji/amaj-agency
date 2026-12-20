@@ -1,4 +1,5 @@
 import type { ContactKind, ContactLink, SiteSettings } from "@/lib/content/database";
+import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import {
   ArrowUpRight,
@@ -18,7 +19,6 @@ const icons: Record<ContactKind, typeof MailIcon> = {
 };
 
 export function Contact({ links, settings }: { links: ContactLink[]; settings: SiteSettings | null }) {
-  if (!settings && links.length === 0) return <div id="contact" />;
 
   return (
     <section id="contact" className="relative isolate bg-transparent">
@@ -52,6 +52,7 @@ export function Contact({ links, settings }: { links: ContactLink[]; settings: S
           </header>
         )}
 
+        <div className="mt-8 flex justify-center"><ButtonLink href="/project?from=contact" arrow>Discuss your platform</ButtonLink></div>
         <div className="reveal mt-10 sm:mt-12 lg:mt-14 flex flex-wrap items-center justify-center gap-4 sm:gap-6 lg:gap-8">
           {links.map(({ id, label, kind, url }) => {
             const Icon = icons[kind];

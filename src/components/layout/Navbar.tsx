@@ -109,9 +109,9 @@ export function Navbar({ onHome = false }: { onHome?: boolean }) {
         <div className="relative hidden items-center lg:flex">
           <ButtonLink
             variant="nav"
-            href={localHref("#contact")}
+            href="/project?from=nav"
             arrow
-            onClick={(e) => handleAnchorClick(e, localHref("#contact"))}
+            onClick={(e) => handleAnchorClick(e, "/project?from=nav")}
           >
             {t("cta")}
           </ButtonLink>
@@ -174,9 +174,9 @@ export function Navbar({ onHome = false }: { onHome?: boolean }) {
             <div className="mt-4 flex items-center justify-end border-t border-[#6d7cb0]/30 pt-5">
               <ButtonLink
                 variant="nav"
-                href={localHref("#contact")}
+                href="/project?from=nav"
                 arrow
-                onClick={(e) => handleAnchorClick(e, localHref("#contact"))}
+                onClick={(e) => handleAnchorClick(e, "/project?from=nav")}
               >
                 {t("cta")}
               </ButtonLink>

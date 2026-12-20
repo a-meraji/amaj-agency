@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,7 +14,11 @@ type ArticlePageProps = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const article = await getPublishedArticle((await params).slug);
   return article
-    ? { title: `${article.title} | Amaj Agency`, description: article.excerpt }
+    ? {
+        title: `${article.title} | Amaj Agency`,
+        description: article.excerpt,
+        alternates: { canonical: siteUrl(`/blogs/${article.slug}`) },
+      }
     : { title: "Article unavailable | Amaj Agency", robots: { index: false } };
 }
 
