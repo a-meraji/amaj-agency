@@ -58,6 +58,6 @@ export function InquiryForm() {
     <button type="submit" disabled={pending} className="min-h-12 rounded-lg bg-[#becaff] px-5 font-bold text-[#0c1434] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a9b9ff] disabled:opacity-70 sm:justify-self-start">
       {pending ? "Sending…" : "Send project inquiry"}
     </button>
-    <noscript><p className="text-sm">To get in touch without JavaScript, email <a className="underline" href="mailto:info@amaj.agency">info@amaj.agency</a>.</p></noscript>
+    <noscript><p className="text-sm">To get in touch without JavaScript, email <a className="underline" href="mailto:contact@amaj.agency">contact@amaj.agency</a>.</p></noscript>
   </form>;
 }
