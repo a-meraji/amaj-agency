@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectPage() {
-  return <>
+  return <div className="flex min-h-dvh flex-col">
     <Navbar />
-    <main className="mx-auto min-h-[80vh] max-w-6xl px-6 pt-32 pb-24 text-white sm:px-10 lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16 lg:pt-40">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-6 pt-32 pb-24 text-white sm:px-10 lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16 lg:pt-40">
       <div className="mb-8 lg:mb-0">
         <p className="text-sm font-bold tracking-widest text-[#a9b9ff] uppercase">New projects</p>
         <h1 className="mt-4 text-4xl leading-tight font-bold sm:text-5xl">Tell us about your learning platform</h1>
@@ -23,5 +23,5 @@ export default function ProjectPage() {
       <InquiryForm />
     </main>
     <Footer />
-  </>;
+  </div>;
 }
