@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { connection } from "next/server";
 import { cache } from "react";
 import type { ArticleSummary, Database } from "./database";
+import { examFeedback, includeEditorialArticles } from "./editorial";
 import { supabaseConfig } from "../supabase/config";
 
 const summaryColumns =
@@ -29,12 +30,14 @@ function publishedArticleSummaries(db: Awaited<ReturnType<typeof publicClient>>)
 
 export async function getPublishedArticles(): Promise<ArticleSummary[]> {
   const db = await publicClient();
-  return read(await publishedArticleSummaries(db)
+  const rows = read(await publishedArticleSummaries(db)
     .order("publish_date", { ascending: false })
     .order("slug")) ?? [];
+  return includeEditorialArticles(rows).sort((a, b) => b.publish_date.localeCompare(a.publish_date) || a.slug.localeCompare(b.slug));
 }
 
 export const getPublishedArticle = cache(async (slug: string) => {
+  if (slug === examFeedback.slug) return examFeedback;
   if (slug.length > 100 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return null;
   const db = await publicClient();
   return read(await db.from("articles")
@@ -73,7 +76,11 @@ export const getHomepageContent = cache(async () => {
   ]);
 
   return {
-    articles: read(articles) ?? [],
+    articles: includeEditorialArticles(read(articles) ?? [])
+      .sort((a, b) => Number(b.is_featured) - Number(a.is_featured)
+        || b.publish_date.localeCompare(a.publish_date)
+        || a.slug.localeCompare(b.slug))
+      .slice(0, 6),
     projects: read(projects) ?? [],
     staff: read(staff) ?? [],
     contactLinks: read(contactLinks) ?? [],
