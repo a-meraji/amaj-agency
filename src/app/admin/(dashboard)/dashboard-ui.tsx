@@ -41,6 +41,7 @@ export const dashboardLinks = [
     icon, label: collections[icon].label, href: "/admin/" + icon, description: descriptions[icon],
   })),
   { icon: "media", label: "Media library", href: "/admin/media", description: "Upload and manage files." },
+  { icon: "contact_links", label: "Growth & leads", href: "/admin/leads", description: "Review inquiry pipeline and site activity." },
   { icon: "settings", label: "Site settings", href: "/admin/settings", description: "Edit site-wide contact and footer text." },
 ] as const;
 

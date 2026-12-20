@@ -94,10 +94,10 @@ export async function Hero() {
         </p>
 
         <div className="animate-rise mt-[41px] flex flex-col items-center gap-[33.5px] [--delay:560ms] lg:mt-[44px] lg:flex-row lg:gap-[28px]">
-          <ButtonLink href="#contact" variant="primary" arrow>
+          <ButtonLink href="/project?from=hero" variant="primary" arrow>
             {t("primaryCta")}
           </ButtonLink>
-          <ButtonLink href="#services" variant="secondary">
+          <ButtonLink href="/work/mimmo-academy" variant="secondary">
             {t("secondaryCta")}
           </ButtonLink>
         </div>

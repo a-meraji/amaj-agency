@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Amaj Agency — Engineering Purposeful Digital Solutions",
-    "description": "We turn complex challenges into reliable, scalable, and user-centered digital products."
+    "title": "Amaj Agency | Custom Learning & Assessment Platforms",
+    "description": "Amaj builds custom software for language schools, exam-prep providers and education businesses. Courses, practice, exams and learner progress in one platform."
   },
   "Nav": {
     "label": "Main navigation",
@@ -10,42 +10,42 @@
     "work": "Work",
     "about": "About",
     "blogs": "Blogs",
-    "cta": "Get in Touch",
+    "cta": "Discuss your platform",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "switchLanguage": "فارسی",
     "switchLanguageLabel": "Switch to Persian"
   },
   "Hero": {
-    "titleLine1": "Engineering Purposeful",
-    "titleLine2": "Digital Solutions",
-    "subtitle": "We turn complex challenges into reliable, scalable, and user-centered digital products.",
-    "primaryCta": "Start a Project",
-    "secondaryCta": "Our Services",
+    "titleLine1": "Custom learning and",
+    "titleLine2": "assessment platforms",
+    "subtitle": "We build software for education businesses that have outgrown generic course tools. Bring lessons, practice, exams and learner progress together.",
+    "primaryCta": "Discuss your platform",
+    "secondaryCta": "See Mimmo Academy",
     "trustedBy": "Trusted by leading teams",
     "clientsLabel": "Client logos"
   },
   "Services": {
     "eyebrow": "What we do",
-    "titleLight": "End-to-End",
-    "titleBold": "Digital Services",
-    "subtitle": "A multidisciplinary team for building, growing, and automating digital products.",
+    "titleLight": "What we build for",
+    "titleBold": "Education",
+    "subtitle": "One platform for teaching, practice, testing and progress.",
     "items": {
       "ai": {
-        "title": "AI & Automation",
-        "description": "Intelligent workflows and AI-powered\nsolutions that reduce repetitive work."
+        "title": "Learning & practice",
+        "description": "Courses, exercises and review in one place."
       },
       "uiux": {
-        "title": "UI & UX Design",
-        "description": "Intuitive digital experiences shaped\naround real user needs."
+        "title": "Exams & assessment",
+        "description": "Build practice tests, timed exams and useful feedback."
       },
       "dev": {
-        "title": "Web & Mobile Development",
-        "description": "Reliable, scalable applications\nengineered for long-term growth."
+        "title": "Learner profiles",
+        "description": "Make strengths, gaps and next steps visible."
       },
       "marketing": {
-        "title": "Marketing",
-        "description": "Focused digital strategies that\nconnect products with the right audiences."
+        "title": "Platform development",
+        "description": "Design and build a platform around how you teach."
       }
     }
   },
@@ -53,7 +53,7 @@
     "eyebrow": "Our work",
     "titleLight": "Products That",
     "titleBold": "Deliver",
-    "subtitle": "Real projects, real results — built with a focus <br></br>on reliability, performance, and long-term value.",
+    "subtitle": "Explore products Amaj has designed and built.",
     "previous": "Previous project",
     "next": "Next project",
     "viewProject": "View {name} case study",
